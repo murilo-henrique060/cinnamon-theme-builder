@@ -9,7 +9,7 @@ A modular SCSS theme builder for the **Cinnamon** desktop environment. Define a 
   - **Layer 1 (Core palette)**: ~14 core tokens (`$bg*`, `$fg`, `$on-accent`, `$accent`, semantic status colors, border radii) that define a theme's identity.
   - **Layer 2 (Semantic & component tokens)**: Derived automatically via Dart Sass (`color.change` / `color.mix`). Hover and active overlays derive from `$fg`, so **dark and light themes** adapt automatically without duplicating CSS rules. Every derived token uses `!default` for fine-grained overrides.
 - **Complete metatheme output**: Builds `cinnamon/`, `gtk-2.0/`, `gtk-3.0/`, `gtk-4.0/`, `metacity-1/`, and `index.theme` in one pass.
-- **Automatic asset recoloring**: Evaluates each variant's effective Sass tokens to recolor Cinnamon SVGs, Metacity SVGs, GTK 2 `gtkrc`, and GTK 3/4 CSS.
+- **Automatic asset recoloring & thumbnail generation**: Evaluates each variant's effective Sass tokens to recolor Cinnamon SVGs, Metacity SVGs, GTK 2 `gtkrc`, GTK 3/4 CSS, and dynamically render matching `thumbnail.png` previews (`cinnamon`, `gtk-3.0`, `gtk-4.0`, `metacity-1`).
 - **Live preview workflow**: `npm run dev` symlinks the built theme into `~/.themes/`, applies it via `gsettings`, watches `src/` for changes, and cleans up on `Ctrl+C`.
 
 ---
@@ -60,7 +60,7 @@ cinnamon-theme-builder/
 │   ├── _notifications.scss         # Notifications, OSD & notification applet
 │   ├── _sound.scss                 # Sound applet & media player
 │   ├── _cinnamon.scss              # Entrypoint aggregating all partials in cascade order
-│   ├── assets/                     # Cinnamon SVG templates & thumbnail
+│   ├── assets/                     # Cinnamon SVG templates
 │   ├── templates/                  # GTK 2/3/4 and Metacity templates recolored during build
 │   └── variants/                   # Theme presets
 │       ├── default.scss            # 1:1 baseline (Catppuccin Pink Dark)
@@ -68,6 +68,7 @@ cinnamon-theme-builder/
 │       └── plain-light.scss        # Neutral light starter theme
 ├── scripts/
 │   ├── build.mjs                   # Dart Sass compiler + GTK/Metacity/SVG recoloring
+│   ├── thumbnails.mjs              # Dynamic SVG-to-PNG thumbnail generator per variant
 │   └── dev.mjs                     # Live test runner (symlink, watch, reload, cleanup)
 ├── dist/                           # Generated themes (git-ignored)
 └── package.json
