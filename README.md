@@ -1,6 +1,6 @@
-# Cinnamon Theme Builder
+# Cinnamon Theme Builder — Starter Template
 
-A modular SCSS theme builder for the **Cinnamon** desktop environment. Define a small set of color and geometry tokens in a variant file, run one `npm` command, and generate a complete, ready-to-install Cinnamon + GTK + Metacity theme.
+A modular SCSS starter template for **Cinnamon** desktop themes, built with the global [`ctb`](https://www.npmjs.com/package/cinnamon-theme-builder) (`cinnamon-theme-builder`) CLI. Define a small set of color and geometry tokens in a variant file, run one command, and generate a complete, ready-to-install Cinnamon + GTK + Metacity theme with zipped releases.
 
 ## Features
 
@@ -8,25 +8,26 @@ A modular SCSS theme builder for the **Cinnamon** desktop environment. Define a 
 - **Two-tier token system** (`src/_colors.scss`):
   - **Layer 1 (Core palette)**: ~14 core tokens (`$bg*`, `$fg`, `$on-accent`, `$accent`, semantic status colors, border radii) that define a theme's identity.
   - **Layer 2 (Semantic & component tokens)**: Derived automatically via Dart Sass (`color.change` / `color.mix`). Hover and active overlays derive from `$fg`, so **dark and light themes** adapt automatically without duplicating CSS rules. Every derived token uses `!default` for fine-grained overrides.
-- **Complete metatheme output**: Builds `cinnamon/`, `gtk-2.0/`, `gtk-3.0/`, `gtk-4.0/`, `metacity-1/`, and `index.theme` in one pass.
-- **Automatic asset recoloring & thumbnail generation**: Evaluates each variant's effective Sass tokens to recolor Cinnamon SVGs, Metacity SVGs, GTK 2 `gtkrc`, GTK 3/4 CSS, and dynamically render matching `thumbnail.png` previews (`cinnamon`, `gtk-3.0`, `gtk-4.0`, `metacity-1`).
-- **Live preview workflow**: `npm run dev` symlinks the built theme into `~/.themes/`, applies it via `gsettings`, watches `src/` for changes, and cleans up on `Ctrl+C`.
+- **Root metadata config (`theme.json`)**: Configure `index.theme` fields (`Name`, `Comment`, `ButtonLayout`, optional `IconTheme`/`CursorTheme`) globally or per variant outside `src/`.
+- **Complete metatheme & release zips**: Builds `cinnamon/`, `gtk-2.0/`, `gtk-3.0/`, `gtk-4.0/`, `metacity-1/`, `index.theme`, dynamic `thumbnail.png` previews, plus zipped packages inside `dist/release/`.
+- **Live preview workflow**: `ctb dev` symlinks the built theme into `~/.themes/`, applies it via `gsettings`, watches `src/` and `theme.json` for changes, and cleans up on `Ctrl+C`.
 
 ---
 
 ## Quick Start
 
-**Prerequisites:** Node.js 18+ and npm.
+**Prerequisites:** Node.js 18+ and the global `ctb` CLI (`npm install -g cinnamon-theme-builder`).
 
 ```bash
-# 1. Install dependencies
-npm install
+# 1. Scaffold a new theme project from this template
+ctb init my-cinnamon-theme
+cd my-cinnamon-theme
 
-# 2. Build all variants into dist/
-npm run build
+# 2. Build all variants into dist/ and release zips into dist/release/
+ctb build
 
 # 3. Live-test a variant (symlink + watch + auto-reload; Ctrl+C to restore)
-npm run dev -- plain-dark
+ctb dev plain-dark
 ```
 
 ---
@@ -35,20 +36,22 @@ npm run dev -- plain-dark
 
 | Command | Description |
 | --- | --- |
-| `npm run build` | Build all variants in `src/variants/` into `dist/<variant>/` |
-| `npm run build -- <variant>` | Build one or more specific variants (e.g. `npm run build -- plain-dark plain-light`) |
-| `npm run dev -- <variant>` | Live-test a variant: build, symlink to `~/.themes/`, apply, watch `src/`, clean up on `Ctrl+C` |
-| `npm test -- <variant>` | Alias for `npm run dev -- <variant>` |
-| `npm run clean` | Remove the `dist/` directory |
+| `ctb init [dir]` | Download this starter template into `[dir]` |
+| `ctb build` | Build all variants in `src/variants/` into `dist/<variant>/` and zip into `dist/release/` |
+| `ctb build <variant>` | Build one or more specific variants (e.g. `ctb build plain-dark plain-light`) |
+| `ctb build --no-zip` | Build themes without generating `.zip` files in `dist/release/` |
+| `ctb dev <variant>` | Live-test a variant: build, symlink to `~/.themes/`, apply, watch `src/` & `theme.json`, clean up on `Ctrl+C` |
+| `ctb clean` | Remove the `dist/` directory |
 
-Pass `--no-apply` to `npm run dev` / `npm test` to skip automatic `gsettings` theme switching.
+Pass `--no-apply` to `ctb dev` to skip automatic `gsettings` theme switching.
 
 ---
 
 ## Project Structure
 
 ```text
-cinnamon-theme-builder/
+my-cinnamon-theme/
+├── theme.json                      # Theme metadata & per-variant index.theme config
 ├── src/
 │   ├── _colors.scss                # Core palette + derived semantic tokens (!default)
 │   ├── _common.scss                # Stage, buttons, entries, scrollbars, sliders, checks, tooltip
@@ -63,15 +66,11 @@ cinnamon-theme-builder/
 │   ├── assets/                     # Cinnamon SVG templates
 │   ├── templates/                  # GTK 2/3/4 and Metacity templates recolored during build
 │   └── variants/                   # Theme presets
-│       ├── default.scss            # 1:1 baseline (Catppuccin Pink Dark)
 │       ├── plain-dark.scss         # Neutral dark starter theme
 │       └── plain-light.scss        # Neutral light starter theme
-├── scripts/
-│   ├── build.mjs                   # Dart Sass compiler + GTK/Metacity/SVG recoloring
-│   ├── thumbnails.mjs              # Dynamic SVG-to-PNG thumbnail generator per variant
-│   └── dev.mjs                     # Live test runner (symlink, watch, reload, cleanup)
-├── dist/                           # Generated themes (git-ignored)
-└── package.json
+└── dist/                           # Generated themes & release zips (git-ignored)
+    ├── <variant>/                  # Unpacked Cinnamon/GTK/Metacity theme
+    └── release/                    # Zipped releases (<variant>.zip + <name>-all.zip)
 ```
 
 ### Build Output (`dist/<variant>/`)
@@ -103,7 +102,6 @@ dist/plain-dark/
 
 | Variant | Style | Description |
 | --- | --- | --- |
-| `default` | Dark | 1:1 baseline matching the Catppuccin Pink Dark reference theme |
 | `plain-dark` | Dark | Clean neutral charcoal palette with crisp blue accent — ideal dark starter |
 | `plain-light` | Light | Clean neutral white/gray palette with crisp blue accent — ideal light starter |
 
@@ -111,7 +109,7 @@ dist/plain-dark/
 
 ## Installing a Theme Permanently
 
-Copy any built folder from `dist/` into `~/.themes/`:
+Copy any built folder from `dist/` (or extract a zip from `dist/release/`) into `~/.themes/`:
 
 ```bash
 mkdir -p ~/.themes
@@ -144,11 +142,13 @@ Then open **System Settings → Themes** and select **Plain-Dark** for **Desktop
 @use "../cinnamon";
 ```
 
-3. Build or live-test your variant:
+3. Optionally add an entry for `my-theme` under `"variants"` in `theme.json` to customize its `Name`, `Comment`, `ButtonLayout`, `IconTheme`, or `CursorTheme` in `index.theme`.
+
+4. Build or live-test your variant:
 
 ```bash
-npm run build -- my-theme
-npm run dev -- my-theme
+ctb build my-theme
+ctb dev my-theme
 ```
 
 ### Core Color & Geometry Tokens (`src/_colors.scss`)
@@ -177,14 +177,3 @@ Any derived token in Layer 2 of `src/_colors.scss` can also be overridden inside
 - **Shadows**: `$shadow-color`, `$shadow-sm`, `$shadow-md`, `$shadow-lg`
 
 > **Tip for light themes:** Override `$tooltip-bg`, `$modal-bg`, and `$border-outer` for clean contrast against light backgrounds (see `src/variants/plain-light.scss`).
-
----
-
-## How Asset Recoloring Works
-
-During `npm run build`, `scripts/build.mjs` evaluates each variant's effective Sass tokens and applies them across all theme layers:
-
-- **Cinnamon SVGs** (`src/assets/*.svg`): `#f5c2e7` → `$accent`, `#ea76cb` → `$accent-strong`, `#f75a61`/`#ff7a80`/`#f38ba8` → `$wm-close`, `#d8354a`/`#ed547e` → `$wm-close-active`.
-- **GTK 3 & GTK 4** (`gtk.css`, `gtk-dark.css`): Replaces base surface, accent, status, WM hex colors, and white/accent `rgba()` overlays using `$fg` and `$accent` RGB channels.
-- **GTK 2** (`gtkrc`): Generates `gtk-color-scheme` entries from `$fg`, `$bg`, `$bg-dark`, `$accent`, `$on-accent`, and `$link`.
-- **Metacity** (`metacity-1/assets/*.svg`): Recolors `#ffffff` window button icons to `$fg`.

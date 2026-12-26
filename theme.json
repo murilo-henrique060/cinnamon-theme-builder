@@ -1,0 +1,18 @@
+{
+  "name": "Cinnamon Theme",
+  "version": "1.0.0",
+  "comment": "Modular Cinnamon & GTK theme",
+  "author": "",
+  "license": "GPL-3.0",
+  "buttonLayout": "close,minimize,maximize:menu",
+  "variants": {
+    "plain-dark": {
+      "name": "Plain-Dark",
+      "comment": "Neutral dark Cinnamon & GTK theme"
+    },
+    "plain-light": {
+      "name": "Plain-Light",
+      "comment": "Neutral light Cinnamon & GTK theme"
+    }
+  }
+}
