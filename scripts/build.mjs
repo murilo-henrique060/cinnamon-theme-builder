@@ -12,6 +12,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import * as sass from "sass";
+import {
+  renderCinnamonThumbnail,
+  renderGtkThumbnail,
+  renderMetacityThumbnail,
+} from "./thumbnails.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(__dirname, "..");
@@ -52,6 +57,13 @@ function extractVariantTokens(variantPath) {
   --wm-maximize-active: #{colors.$wm-maximize-active};
   --wm-minimize: #{colors.$wm-minimize};
   --wm-minimize-active: #{colors.$wm-minimize-active};
+  --panel-bg: #{colors.$panel-bg};
+  --fg-secondary: #{colors.$fg-secondary};
+  --fg-disabled: #{colors.$fg-disabled};
+  --border-color: #{colors.$border-color};
+  --border-outer: #{colors.$border-outer};
+  --border-radius: #{colors.$border-radius};
+  --border-radius-lg: #{colors.$border-radius-lg};
 }
 `;
 
@@ -243,11 +255,6 @@ export function buildVariant(variantPath) {
         fs.writeFileSync(path.join(outAssetsDir, file), svgText, "utf8");
       }
     }
-
-    const thumbSrc = path.join(ASSETS_DIR, "thumbnail.png");
-    if (fs.existsSync(thumbSrc)) {
-      fs.copyFileSync(thumbSrc, path.join(outCinnamonDir, "thumbnail.png"));
-    }
   }
 
   // 4. Build GTK 2, GTK 3, GTK 4, and Metacity folders
@@ -256,7 +263,23 @@ export function buildVariant(variantPath) {
   buildGtkFolder("gtk-4.0", outThemeDir, tokens);
   buildMetacityFolder(outThemeDir, tokens);
 
-  // 5. Generate complete index.theme (matching Cinnamon metatheme spec)
+  // 5. Generate matching PNG thumbnails per variant
+  const cinnamonThumb = renderCinnamonThumbnail(tokens);
+  const gtkThumb = renderGtkThumbnail(tokens);
+  const metacityThumb = renderMetacityThumbnail(tokens);
+
+  fs.writeFileSync(path.join(outCinnamonDir, "thumbnail.png"), cinnamonThumb);
+  if (fs.existsSync(path.join(outThemeDir, "gtk-3.0"))) {
+    fs.writeFileSync(path.join(outThemeDir, "gtk-3.0", "thumbnail.png"), gtkThumb);
+  }
+  if (fs.existsSync(path.join(outThemeDir, "gtk-4.0"))) {
+    fs.writeFileSync(path.join(outThemeDir, "gtk-4.0", "thumbnail.png"), gtkThumb);
+  }
+  if (fs.existsSync(path.join(outThemeDir, "metacity-1"))) {
+    fs.writeFileSync(path.join(outThemeDir, "metacity-1", "thumbnail.png"), metacityThumb);
+  }
+
+  // 6. Generate complete index.theme (matching Cinnamon metatheme spec)
   const displayName = toDisplayName(name);
   const indexTheme = [
     "[Desktop Entry]",
