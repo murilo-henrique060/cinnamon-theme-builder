@@ -1,0 +1,585 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// Panel Layout & Buttons
+// ===========================================================================
+
+#panel {
+  font-weight: bold;
+  height: 36px;
+  width: 42px;
+}
+
+#panel:highlight {
+  border-image: none;
+  background-color: $error-highlight;
+}
+
+#panelLeft {
+  spacing: 4px;
+}
+
+#panelLeft:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: $error-tint;
+  background-gradient-end: $error-tint;
+}
+
+#panelLeft:ltr {
+  padding-right: 4px;
+}
+
+#panelLeft:rtl {
+  padding-left: 4px;
+}
+
+#panelLeft.vertical {
+  padding: 0;
+}
+
+#panelLeft.vertical:ltr {
+  padding-right: 0px;
+}
+
+#panelLeft.vertical:rtl {
+  padding-left: 0px;
+}
+
+#panelRight:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: $accent-dnd;
+  background-gradient-end: $accent-dnd;
+}
+
+#panelRight:ltr {
+  padding-left: 6px;
+  spacing: 0px;
+}
+
+#panelRight:rtl {
+  padding-right: 6px;
+  spacing: 0px;
+}
+
+#panelRight.vertical {
+  padding: 0;
+}
+
+#panelRight.vertical:ltr {
+  padding-right: 0px;
+}
+
+#panelRight.vertical:rtl {
+  padding-left: 0px;
+}
+
+#panelCenter {
+  spacing: 4px;
+}
+
+#panelCenter:dnd {
+  background-gradient-direction: vertical;
+  background-gradient-start: $success-tint;
+  background-gradient-end: $success-tint;
+}
+
+.panel-top, .panel-bottom, .panel-left, .panel-right {
+  color: $fg-secondary;
+  font-size: 1em;
+  padding: 0px;
+  background-color: $panel-bg;
+  box-shadow: 0 0 5px color.change($shadow-color, $alpha: 0.5), 0 0 16px color.change($shadow-color, $alpha: 0.24);
+}
+
+.panel-top .panel-button:hover,
+.panel-top .panel-status-button:hover, .panel-bottom .panel-button:hover,
+.panel-bottom .panel-status-button:hover, .panel-left .panel-button:hover,
+.panel-left .panel-status-button:hover, .panel-right .panel-button:hover,
+.panel-right .panel-status-button:hover {
+  color: $fg;
+  background-color: $surface-fill;
+}
+
+.panel-top .panel-button:active,
+.panel-top .panel-status-button:active, .panel-bottom .panel-button:active,
+.panel-bottom .panel-status-button:active, .panel-left .panel-button:active,
+.panel-left .panel-status-button:active, .panel-right .panel-button:active,
+.panel-right .panel-status-button:active {
+  color: $fg;
+  background-color: $hover-bg;
+}
+
+.panel-dummy {
+  background-color: $error-highlight;
+}
+
+.panel-dummy:entered {
+  background-color: $error-highlight-strong;
+}
+
+.panel-status-button {
+  border-width: 0;
+  -natural-hpadding: 3px;
+  -minimum-hpadding: 3px;
+  font-weight: bold;
+  height: 22px;
+  color: $fg-secondary;
+}
+
+.panel-button {
+  -natural-hpadding: 6px;
+  -minimum-hpadding: 2px;
+  font-weight: bold;
+  transition-duration: 100ms;
+  color: $fg-secondary;
+}
+
+.system-status-icon {
+  icon-size: 16px;
+  padding: 0 1px;
+}
+
+// ===========================================================================
+// Window List & Grouped Window List
+// ===========================================================================
+
+.window-list-box {
+  spacing: 2px;
+}
+
+.panel-bottom .window-list-box:ltr, .panel-top .window-list-box:ltr {
+  padding: 0 0 0 8px;
+}
+
+.panel-bottom .window-list-box:rtl, .panel-top .window-list-box:rtl {
+  padding: 0 8px 0 0;
+}
+
+.window-list-box.vertical {
+  padding: 6px 0 0 0;
+}
+
+.window-list-box.vertical #appMenuIcon {
+  padding-top: 2px;
+}
+
+.window-list-box:highlight {
+  background-color: $error-highlight;
+}
+
+.window-list-item-label {
+  font-weight: normal;
+  width: 15em;
+  min-width: 5px;
+}
+
+.window-list-item-box {
+  font-weight: normal;
+  background-image: none;
+  transition-duration: 100ms;
+  color: $fg-strong;
+  border-radius: 0;
+}
+
+.panel-bottom .window-list-item-box StLabel {
+  padding-left: 6px;
+}
+
+.panel-top .window-list-item-box StLabel {
+  padding-left: 6px;
+}
+
+.panel-left .window-list-item-box StLabel {
+  padding-top: 6px;
+}
+
+.panel-right .window-list-item-box StLabel {
+  padding-top: 6px;
+}
+
+.panel-top .window-list-item-box {
+  border-top: 2px solid transparent;
+}
+
+.panel-top .window-list-item-box StIcon, .panel-top .window-list-item-box StBin, .panel-top .window-list-item-box #appMenuIcon {
+  padding: 2px;
+  padding-top: 0;
+}
+
+.panel-bottom .window-list-item-box {
+  border-bottom: 2px solid transparent;
+}
+
+.panel-bottom .window-list-item-box StIcon, .panel-bottom .window-list-item-box StBin, .panel-bottom .window-list-item-box #appMenuIcon {
+  padding: 2px;
+  padding-bottom: 0;
+}
+
+.panel-left .window-list-item-box {
+  border-left: 2px solid transparent;
+}
+
+.panel-left .window-list-item-box StIcon, .panel-left .window-list-item-box StBin, .panel-left .window-list-item-box #appMenuIcon {
+  padding: 2px;
+  padding-left: 0;
+}
+
+.panel-right .window-list-item-box {
+  border-right: 2px solid transparent;
+}
+
+.panel-right .window-list-item-box StIcon, .panel-right .window-list-item-box StBin, .panel-right .window-list-item-box #appMenuIcon {
+  padding: 2px;
+  padding-right: 0;
+}
+
+.window-list-item-box:hover {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-color: $hover-strong;
+}
+
+.window-list-item-box:active, .window-list-item-box:checked, .window-list-item-box:running {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-color: $active-bg;
+  border-color: $border-strong;
+}
+
+.window-list-item-box:active:hover, .window-list-item-box:checked:hover, .window-list-item-box:running:hover {
+  background-color: $active-strong;
+}
+
+.window-list-item-box:focus {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-image: radial-gradient(5px 5px 45deg, circle cover, $fg-secondary 0%, $fg-secondary 100%);
+  border-color: $accent;
+  background-color: color.change($fg, $alpha: 0.20);
+}
+
+.window-list-item-box:focus:hover {
+  background-color: $active-strong;
+}
+
+.panel-top .window-list-item-box:focus {
+  background-position: top center;
+}
+
+.panel-bottom .window-list-item-box:focus {
+  background-position: bottom center;
+}
+
+.panel-left .window-list-item-box:focus {
+  background-position: left center;
+}
+
+.panel-right .window-list-item-box:focus {
+  background-position: right center;
+}
+
+.window-list-item-box.right, .window-list-item-box.left {
+  padding-left: 0px;
+  padding-right: 0px;
+}
+
+.window-list-item-box .progress {
+  background-gradient-direction: vertical;
+  background-gradient-start: $success;
+  background-gradient-end: $success;
+  border-radius: $border-radius;
+  box-shadow: none;
+}
+
+.window-list-item-demands-attention {
+  background-gradient-start: $warning;
+  background-gradient-end: $warning;
+}
+
+.window-list-preview {
+  padding: 6px;
+  spacing: 6px;
+  border: none;
+  background-color: $bg;
+  border-radius: $border-radius;
+  color: $fg;
+  box-shadow: 0 3px 5px $shadow-md, 0 3px 12px color.change($shadow-color, $alpha: 0.16);
+}
+
+.grouped-window-list-thumbnail-label {
+  padding-left: 4px;
+}
+
+.grouped-window-list-thumbnail-alert {
+  background-color: $error-highlight;
+}
+
+.grouped-window-list-thumbnail-menu {
+  padding: 6px;
+  margin: 6px;
+  background-color: $menu-bg;
+  border-radius: $border-radius-lg;
+  background-clip: border-box;
+  box-shadow: 0 5px 12px $shadow-md;
+  border: 1px solid $border-outer;
+}
+
+.grouped-window-list-thumbnail-menu .item-box {
+  padding: 6px;
+  border-radius: $border-radius;
+  spacing: 6px;
+  margin: 1px;
+}
+
+.grouped-window-list-thumbnail-menu .item-box:outlined {
+  background-color: $hover-subtle;
+}
+
+.grouped-window-list-thumbnail-menu .item-box:hover {
+  background-color: $hover-strong;
+}
+
+.grouped-window-list-thumbnail-menu .thumbnail {
+  width: 256px;
+}
+
+.grouped-window-list-thumbnail-menu .separator {
+  width: 1px;
+  background-color: $hover-bg;
+}
+
+.grouped-window-list-number-label {
+  z-index: 120;
+  text-shadow: none;
+  color: $on-accent;
+  padding: 0;
+}
+
+.grouped-window-list-button-label {
+  padding-left: 2px;
+}
+
+.grouped-window-list-badge {
+  border-radius: 256px;
+  background-color: $accent;
+}
+
+.grouped-window-list-item-box {
+  font-weight: normal;
+  transition-duration: 100ms;
+  border: none;
+  margin: 0;
+  color: $fg-muted;
+  border-radius: 0;
+  spacing: 6px;
+  border-bottom: 2px solid transparent;
+}
+
+.grouped-window-list-item-box.top, .grouped-window-list-item-box.bottom {
+  padding: 0 2px;
+}
+
+.grouped-window-list-item-box:hover {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-color: $hover-strong;
+}
+
+.grouped-window-list-item-box:active {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-color: transparent;
+  border-color: $border-strong;
+}
+
+.grouped-window-list-item-box:active:hover {
+  background-color: $hover-strong;
+}
+
+.grouped-window-list-item-box:focus {
+  color: $fg-secondary;
+  background-gradient-direction: none;
+  background-color: color.change($fg, $alpha: 0.20);
+  border-color: $accent;
+}
+
+.grouped-window-list-item-box:focus:hover {
+  background-color: $active-strong;
+}
+
+.grouped-window-list-item-box .progress {
+  background-gradient-direction: vertical;
+  background-gradient-start: $success;
+  background-gradient-end: $success;
+  border-radius: $border-radius;
+  box-shadow: none;
+}
+
+.grouped-window-list-item-demands-attention {
+  background-gradient-start: $warning;
+  background-gradient-end: $warning;
+}
+
+// ===========================================================================
+// Workspace Switcher, Launchers & Applets
+// ===========================================================================
+
+#workspaceSwitcher {
+  spacing: 0px;
+  padding: 3px;
+}
+
+/* Controls the styling when using the "Simple buttons" option */
+.workspace-switcher {
+  padding-left: 3px;
+  padding-right: 3px;
+}
+
+.workspace-button {
+  width: 20px;
+  height: 10px;
+  color: $fg-secondary;
+  padding: 3px;
+  padding-top: 4px;
+  transition-duration: 300;
+}
+
+.workspace-button:outlined, .workspace-button:outlined:hover {
+  color: $accent;
+}
+
+.workspace-button:hover {
+  color: $accent-hover;
+}
+
+/* Controls the style when using the "Visual representation" option */
+.workspace-graph {
+  padding: 3px;
+  spacing: 3px;
+}
+
+.workspace-graph .workspace {
+  border: 1px solid color.change($shadow-color, $alpha: 0.4);
+  background-gradient-direction: none;
+  background-color: color.change($shadow-color, $alpha: 0.2);
+}
+
+.workspace-graph .workspace:active {
+  border: 1px solid $accent;
+  background-gradient-direction: none;
+}
+
+.workspace-graph .workspace .windows {
+  -active-window-background: $workspace-win-bg;
+  -active-window-border: $workspace-win-border;
+  -inactive-window-background: $workspace-win-bg;
+  -inactive-window-border: $workspace-win-border;
+}
+
+.workspace-graph .workspace:active .windows {
+  -active-window-background: $workspace-win-active-bg;
+  -active-window-border: $workspace-win-border;
+  -inactive-window-background: $workspace-win-inactive-bg;
+  -inactive-window-border: $workspace-win-border;
+}
+
+#panel-launchers-box {
+  padding: 0 6px;
+}
+
+#panel-launchers-box.vertical {
+  padding: 3px 0;
+}
+
+.panel-launcher {
+  padding: 2px;
+  transition-duration: 200ms;
+  border-radius: 0;
+}
+
+.panel-launcher:hover {
+  background-gradient-direction: none;
+  background-color: $hover-subtle;
+}
+
+.panel-launcher:active {
+  background-color: color.change($fg, $alpha: 0.20);
+}
+
+.launcher {
+  padding: 2px;
+  spacing: 2px;
+  transition-duration: 0.2s;
+  border-radius: 0;
+}
+
+.launcher:hover {
+  background-gradient-direction: none;
+  background-color: $hover-subtle;
+}
+
+.launcher:active {
+  background-color: color.change($fg, $alpha: 0.20);
+}
+
+.launcher .icon-box {
+  padding: 2px;
+}
+
+.applet-separator {
+  padding: 1px 3px;
+}
+
+.applet-separator-line {
+  width: 1px;
+  background: $border-color;
+}
+
+.applet-box {
+  padding: 0 6px;
+  color: $fg-secondary;
+  text-shadow: none;
+  transition-duration: 100ms;
+  border-radius: 0;
+}
+
+.applet-box.vertical {
+  padding: 6px 0;
+}
+
+.applet-box:hover {
+  color: $fg-secondary;
+  background-color: $surface-fill;
+}
+
+.applet-box:checked, .applet-box:checked:hover {
+  color: $fg-secondary;
+  background-color: $hover-bg;
+}
+
+.applet-box:highlight {
+  background-image: none;
+  border-image: none;
+  background-color: $error-highlight;
+}
+
+.applet-label {
+  font-weight: bold;
+  color: $fg-secondary;
+}
+
+.applet-box:checked .applet-label {
+  color: $fg-secondary;
+  text-shadow: none;
+}
+
+.applet-icon {
+  color: $fg-secondary;
+  icon-size: 16px;
+}
+
+.applet-box:checked .applet-icon {
+  color: $fg-secondary;
+  text-shadow: none;
+}

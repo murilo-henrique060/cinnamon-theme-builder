@@ -1,0 +1,287 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// About Dialog & LookingGlass
+// ===========================================================================
+
+.about-content {
+  width: 550px;
+  height: 250px;
+  spacing: 8px;
+  padding-bottom: 10px;
+}
+
+.about-title {
+  font-size: 2em;
+  font-weight: bold;
+}
+
+.about-uuid {
+  font-size: 10px;
+  color: $fg-disabled;
+}
+
+.about-icon {
+  padding-right: 20px;
+  padding-bottom: 14px;
+}
+
+.about-scrollBox {
+  border: 1px solid $border-color;
+  border-radius: $border-radius;
+  background-color: $bg;
+  padding: 4px;
+  padding-right: 0;
+  border-radius: 0;
+}
+
+.about-scrollBox-innerBox {
+  padding: 1.2em;
+  spacing: 1.2em;
+}
+
+.about-description {
+  padding-top: 4px;
+  padding-bottom: 16px;
+}
+
+.about-version {
+  padding-left: 7px;
+  font-size: 10px;
+  color: $fg-disabled;
+}
+
+#LookingGlassDialog {
+  background-color: $bg;
+  spacing: 6px;
+  padding: 6px;
+  margin: 32px;
+  border-radius: $border-radius-lg;
+  color: $fg;
+  box-shadow: 0 8px 6px -5px color.change($shadow-color, $alpha: 0.2), 0 16px 15px 2px color.change($shadow-color, $alpha: 0.14), 0 6px 18px 5px color.change($shadow-color, $alpha: 0.12);
+  border: none;
+}
+
+// ===========================================================================
+// Modal, Run, Mount & Process Dialogs
+// ===========================================================================
+
+.modal-dialog {
+  color: $fg;
+  background-color: $modal-bg;
+  padding: 0 5px 6px 5px;
+  border-radius: $border-radius;
+  box-shadow: 0 3px 8px color.change($shadow-color, $alpha: 0.75), 0 5px 18px $shadow-lg;
+}
+
+.modal-dialog > StBoxLayout:first-child {
+  padding: 20px 10px 10px 10px;
+}
+
+.modal-dialog-button-box {
+  spacing: 0;
+  margin: 0;
+  padding: 14px 10px;
+  background-color: transparent;
+  border: none;
+}
+
+.modal-dialog-button-box .modal-dialog-button {
+  padding-top: 0;
+  padding-bottom: 0;
+  height: 30px;
+}
+
+.run-dialog {
+  padding: 6px 12px;
+  background-color: $tooltip-bg;
+  border-radius: $border-radius;
+  color: $fg;
+}
+
+.run-dialog > * {
+  padding: 0;
+}
+
+.run-dialog-label {
+  font-size: 0;
+  font-weight: bold;
+  color: $fg;
+  padding-bottom: 0;
+}
+
+.run-dialog-error-label {
+  color: $error;
+}
+
+.run-dialog-error-box {
+  padding-top: 15px;
+  spacing: 5px;
+}
+
+.run-dialog-completion-box {
+  padding-left: 15px;
+  font-size: 10px;
+}
+
+.run-dialog-entry {
+  width: 21em;
+  padding: 3px 12px;
+  border-radius: $border-radius;
+  caret-color: $fg;
+  selected-color: $on-accent;
+  selection-background-color: $accent;
+  color: $fg;
+  background-color: $surface-fill;
+  border: 2px solid transparent;
+}
+
+.run-dialog-entry:focus {
+  color: $fg;
+  background-color: $surface-fill;
+  border: 2px solid $accent;
+}
+
+.run-dialog .modal-dialog-button-box {
+  border: none;
+  box-shadow: none;
+  background: none;
+  background-gradient-direction: none;
+}
+
+/* CinnamonMountOperation Dialogs */
+.cinnamon-mount-operation-icon {
+  icon-size: 48px;
+}
+
+.mount-password-reask {
+  color: $warning;
+}
+
+.show-processes-dialog,
+.mount-question-dialog {
+  spacing: 24px;
+}
+
+.show-processes-dialog-subject,
+.mount-question-dialog-subject {
+  padding-top: 10px;
+  padding-left: 17px;
+  padding-bottom: 6px;
+}
+
+.show-processes-dialog-subject:rtl,
+.mount-question-dialog-subject:rtl {
+  padding-left: 0px;
+  padding-right: 17px;
+}
+
+.show-processes-dialog-description,
+.mount-question-dialog-description {
+  padding-left: 17px;
+  width: 28em;
+}
+
+.show-processes-dialog-description:rtl,
+.mount-question-dialog-description:rtl {
+  padding-right: 17px;
+}
+
+.show-processes-dialog-app-list {
+  max-height: 200px;
+  padding-top: 24px;
+  padding-left: 49px;
+  padding-right: 32px;
+}
+
+.show-processes-dialog-app-list:rtl {
+  padding-right: 49px;
+  padding-left: 32px;
+}
+
+.show-processes-dialog-app-list-item {
+  color: $fg-secondary;
+}
+
+.show-processes-dialog-app-list-item:hover {
+  color: $fg;
+}
+
+.show-processes-dialog-app-list-item:ltr {
+  padding-right: 1em;
+}
+
+.show-processes-dialog-app-list-item:rtl {
+  padding-left: 1em;
+}
+
+.show-processes-dialog-app-list-item-icon:ltr {
+  padding-right: 17px;
+}
+
+.show-processes-dialog-app-list-item-icon:rtl {
+  padding-left: 17px;
+}
+
+.show-processes-dialog-app-list-item-name {
+  font-size: 1.1em;
+}
+
+// ===========================================================================
+// On-Screen Keyboard
+// ===========================================================================
+
+#keyboard {
+  background-color: $tooltip-bg;
+  border-width: 0;
+  border-top-width: 1px;
+  border-color: color.change($shadow-color, $alpha: 0.4);
+}
+
+.keyboard-layout {
+  spacing: 10px;
+  padding: 10px;
+}
+
+.keyboard-row {
+  spacing: 15px;
+}
+
+.keyboard-key {
+  min-height: 2em;
+  min-width: 2em;
+  font-size: 14pt;
+  font-weight: bold;
+  border-radius: $border-radius;
+  box-shadow: none;
+  color: $fg-secondary;
+  background-color: $surface-fill;
+}
+
+.keyboard-key:hover {
+  color: $fg;
+  background-color: $hover-bg;
+}
+
+.keyboard-key:active, .keyboard-key:checked {
+  color: $fg;
+  background-color: $active-strong;
+}
+
+.keyboard-key:grayed {
+  color: $active-strong;
+  background-color: transparent;
+}
+
+.keyboard-subkeys {
+  color: $fg;
+  padding: 5px;
+  -arrow-border-radius: 6px;
+  -arrow-background-color: $tooltip-bg;
+  -arrow-border-width: 1px;
+  -arrow-border-color: color.change($shadow-color, $alpha: 0.4);
+  -arrow-base: 20px;
+  -arrow-rise: 10px;
+  -boxpointer-gap: 5px;
+}

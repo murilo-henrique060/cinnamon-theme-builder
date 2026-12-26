@@ -1,0 +1,12 @@
+// Entrypoint principal do tema Cinnamon.
+// Cada variante em src/variants/ configura `colors` via `@use "../colors" with (...)`
+// antes de carregar este módulo.
+
+@use "common";
+@use "menu";
+@use "panel";
+@use "overview";
+@use "dialogs";
+@use "calendar";
+@use "notifications";
+@use "sound";

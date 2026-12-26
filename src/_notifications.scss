@@ -1,0 +1,147 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// Notifications
+// ===========================================================================
+
+#notification {
+  border-radius: $border-radius-lg;
+  padding: 12px;
+  spacing-rows: 9px;
+  spacing-columns: 9px;
+  margin-from-right-edge-of-screen: 18px;
+  width: 28em;
+  color: $fg;
+  background-color: $notification-bg;
+  box-shadow: 0 5px 12px $shadow-md;
+  margin: 7px 12px 17px 12px;
+}
+
+#notification .notification-button, #notification .notification-icon-button {
+  padding: 6px;
+}
+
+.menu #notification, .popup-menu #notification {
+  border: none;
+  border-radius: $border-radius;
+  background-color: $surface-fill-alt;
+  box-shadow: none;
+  margin: 0;
+}
+
+.menu #notification:hover, .popup-menu #notification:hover {
+  background-color: $hover-subtle;
+  box-shadow: 0 3px 8px $shadow-sm;
+}
+
+.menu #notification, .menu #notification.multi-line-notification, .popup-menu #notification, .popup-menu #notification.multi-line-notification {
+  color: $fg;
+}
+
+.menu #notification .notification-button, .menu #notification .notification-icon-button, .popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button {
+  padding: 6px;
+}
+
+#notification.multi-line-notification {
+  padding-bottom: 12px;
+  color: $fg;
+}
+
+#notification-scrollview {
+  max-height: 10em;
+}
+
+#notification-scrollview > .top-shadow, #notification-scrollview > .bottom-shadow {
+  height: 1em;
+}
+
+#notification-scrollview:ltr > StScrollBar {
+  padding-left: 6px;
+}
+
+#notification-scrollview:rtl > StScrollBar {
+  padding-right: 6px;
+}
+
+#notification-body {
+  spacing: 6px;
+}
+
+#notification-actions {
+  spacing: 9px;
+}
+
+.notification-with-image {
+  min-height: 159px;
+  color: $fg;
+}
+
+.notification-button, .notification-icon-button {
+  padding: 6px;
+}
+
+.notification-icon-button > StIcon {
+  icon-size: 36px;
+}
+
+// ===========================================================================
+// OSD Windows
+// ===========================================================================
+
+.info-osd {
+  text-align: center;
+  font-weight: bold;
+  spacing: 1em;
+  padding: 16px;
+  color: $fg-secondary;
+  background-color: $osd-bg;
+}
+
+.osd-window {
+  text-align: center;
+  font-weight: bold;
+  spacing: 1em;
+  padding: 20px;
+  min-width: 64px;
+  min-height: 64px;
+  color: $fg-secondary;
+  border-radius: 0;
+  background-color: $osd-bg;
+  border: none;
+}
+
+.osd-window .osd-monitor-label {
+  font-size: 3em;
+}
+
+.osd-window .level {
+  padding: 0;
+  height: 4px;
+  background-color: color.change($shadow-color, $alpha: 0.35);
+  border-radius: $border-radius;
+  color: $accent;
+}
+
+.osd-window .level-bar {
+  border-radius: $border-radius;
+  background-color: $accent;
+}
+
+// ===========================================================================
+// Workspace OSD & Notification Applet
+// ===========================================================================
+
+.workspace-osd {
+  text-shadow: $shadow-color 5px 5px 5px;
+  font-weight: bold;
+  font-size: 48pt;
+}
+
+.notification-applet-padding {
+  padding: .5em 1em;
+}
+
+.notification-applet-container {
+  max-height: 9999px;
+}

@@ -1,0 +1,118 @@
+@use "sass:color";
+
+// =============================================================================
+// 1. PALETA BASE (Core Tokens)
+//    Variáveis mínimas que definem a identidade visual do tema.
+//    Alterar apenas este bloco já adapta todo o tema de forma coerente.
+//    Valores padrão extraídos do tema base (Catppuccin-Pink-Dark).
+// =============================================================================
+
+// Superfícies (do nível mais elevado ao mais profundo)
+$bg-elevated: #353543 !default; // Submenus, lista de apps no menu, sound-player
+$bg:          #1e1e2e !default; // Superfície principal: menus, notificações, janelas
+$bg-dark:     #11111b !default; // Painéis, OSD, headerbar/WM
+$bg-crust:    #0b0b12 !default; // Overlays escuros: tooltips, run-dialog, expo, modais
+
+// Texto e primeiro plano
+$fg:          #ffffff !default;              // Texto e ícones primários
+$on-accent:   rgba(0, 0, 0, 0.87) !default;  // Texto/ícone sobre $accent (seleção, calendário hoje)
+
+// Destaque (Accent)
+$accent:        #f5c2e7 !default; // Seleção, foco, sliders ativos, indicador de janela focada
+$accent-strong: #ea76cb !default; // Variante mais saturada (assets SVG: checkbox, toggle, ripple)
+
+// Semânticas / Status
+$error:   #f44336 !default; // Erros, ações destrutivas, highlight/DnD esquerdo do painel
+$warning: #fbc02d !default; // Janela pedindo atenção, capslock, eventos iminentes
+$success: #66bb6a !default; // Progresso no painel, eventos ativos, DnD central
+$link:    #3c84f7 !default; // Links (.cinnamon-link)
+
+// Base de sombras e escurecimento
+$shadow-color: #000000 !default;
+
+// Controles de janela (usado nos SVGs close*.svg e compatível com GTK/Metacity)
+$wm-close:           #f38ba8 !default;
+$wm-close-active:    #ed547e !default;
+$wm-maximize:        #a6e3a1 !default;
+$wm-maximize-active: #79d572 !default;
+$wm-minimize:        #f9e2af !default;
+$wm-minimize-active: #f5cd76 !default;
+
+// Geometria (raios padrão do tema base)
+$border-radius:      6px !default;    // Botões, inputs, itens de menu/painel
+$border-radius-lg:   12px !default;   // Menus popup, notificações, modais, OSD
+$border-radius-pill: 9999px !default; // Pills, sliders, badges
+
+
+// =============================================================================
+// 2. TOKENS SEMÂNTICOS E DE COMPONENTES (Derivados)
+//    Calculados automaticamente a partir da Paleta Base.
+//    Todos possuem !default para permitir ajustes pontuais por tema.
+// =============================================================================
+
+// --- Hierarquia de texto (escala de opacidade Material usada no tema base) ---
+$fg-strong:    color.change($fg, $alpha: 0.90) !default; // .window-list-item-box
+$fg-secondary: color.change($fg, $alpha: 0.70) !default; // Botões, ícones e rótulos secundários
+$fg-muted:     color.change($fg, $alpha: 0.60) !default; // .grouped-window-list-item-box, metadados
+$fg-disabled:  color.change($fg, $alpha: 0.50) !default; // :insensitive, itens inativos
+$fg-subtle:    color.change($fg, $alpha: 0.30) !default; // .calendar-week-number
+
+// --- Estados de interação / overlays (derivados de $fg: adapta dark e light) ---
+$surface-fill:     color.change($fg, $alpha: 0.04) !default; // Inputs, botões em repouso, caixas internas
+$surface-fill-alt: color.change($fg, $alpha: 0.05) !default; // Notificações no menu, favoritos
+$hover-subtle:     color.change($fg, $alpha: 0.10) !default; // Hover leve (favoritos, botões de mês)
+$hover-bg:         color.change($fg, $alpha: 0.12) !default; // Hover padrão (botões, itens de menu)
+$hover-strong:     color.change($fg, $alpha: 0.15) !default; // Hover em itens do painel
+$active-bg:        color.change($fg, $alpha: 0.25) !default; // Ativo/checado no painel
+$active-strong:    color.change($fg, $alpha: 0.30) !default; // :active de botões e controles
+
+// --- Bordas e divisores ---
+$border-subtle: color.change($fg, $alpha: 0.10) !default;           // Borda interna de popups
+$border-color:  color.change($fg, $alpha: 0.12) !default;           // Separadores, divisores, GTK borders
+$border-strong: color.change($fg, $alpha: 0.30) !default;           // Indicador de janela ativa no painel
+$border-outer:  color.change($shadow-color, $alpha: 0.75) !default; // Contorno externo de popups/menus
+
+// --- Variações de Accent e Links ---
+$accent-hover: color.mix($fg, $accent, 65%) !default;     // .workspace-button:hover
+$accent-tint:  color.change($accent, $alpha: 0.30) !default; // .tile-preview, .tile-hud, drag placeholder
+$accent-dnd:   color.change($accent, $alpha: 0.35) !default; // #panelRight:dnd
+$link-hover:   color.mix($fg, $link, 25%) !default;       // .cinnamon-link:hover
+
+// --- Variações semânticas (DnD, calendário, highlights) ---
+$error-tint:             color.change($error, $alpha: 0.35) !default;   // #panelLeft:dnd
+$error-highlight:        color.change($error, $alpha: 0.50) !default;   // #panel:highlight, .panel-dummy
+$error-highlight-strong: color.change($error, $alpha: 0.60) !default;   // .panel-dummy:entered
+$warning-muted:          color.change($warning, $alpha: 0.60) !default; // .calendar-event-countdown:imminent
+$success-tint:           color.change($success, $alpha: 0.35) !default; // #panelCenter:dnd
+$success-muted:          color.change($success, $alpha: 0.60) !default; // .calendar-event-time-present
+
+// --- Superfícies de componentes Cinnamon ---
+$panel-bg:        color.change($bg-dark, $alpha: 0.75) !default;  // .panel-top/bottom/left/right
+$osd-bg:          $panel-bg !default;                              // .info-osd, .osd-window
+$menu-bg:         $bg !default;                                    // .menu, .popup-menu, .popup-combo-menu
+$submenu-bg:      $bg-elevated !default;                           // .popup-sub-menu, .sound-player
+$notification-bg: color.change($bg, $alpha: 0.80) !default;        // #notification
+$tooltip-bg:      color.change($bg-crust, $alpha: 0.90) !default;  // #Tooltip, .window-caption, .run-dialog
+$modal-bg:        color.change(color.mix($shadow-color, $bg-crust, 55%), $alpha: 0.95) !default; // .modal-dialog
+$expo-bg:         $bg-crust !default;                              // .expo-background
+$scrim-bg:        color.change($shadow-color, $alpha: 0.50) !default; // .workspace-overview-background-shade
+$overlay-dark:    color.change($shadow-color, $alpha: 0.45) !default; // .sound-player-overlay
+
+// --- Controles específicos (Scrollbars, Sliders, Workspace Graph) ---
+$scrollbar-trough:          color.change($bg, $alpha: 0.10) !default;
+$scrollbar-handle:          color.mix($fg, $bg, 38%) !default;
+$scrollbar-handle-hover:    color.mix($fg, $bg, 28%) !default;
+
+$slider-track:              $border-color !default;
+$slider-track-dark:         color.mix($bg, $bg-crust, 50%) !default; // .sound-player .slider
+$slider-active:             $accent !default;
+
+$workspace-win-bg:          color.change(color.mix($fg, $bg, 12%), $alpha: 0.75) !default;
+$workspace-win-active-bg:   color.change(color.mix($fg, $bg, 18%), $alpha: 0.75) !default;
+$workspace-win-inactive-bg: color.change(color.mix($fg, $bg, 5%), $alpha: 0.75) !default;
+$workspace-win-border:      color.change($shadow-color, $alpha: 0.80) !default;
+
+// --- Sombras ---
+$shadow-sm: color.change($shadow-color, $alpha: 0.15) !default; // Tooltips, cards leves
+$shadow-md: color.change($shadow-color, $alpha: 0.35) !default; // Popups, painéis
+$shadow-lg: color.change($shadow-color, $alpha: 0.55) !default; // Modais

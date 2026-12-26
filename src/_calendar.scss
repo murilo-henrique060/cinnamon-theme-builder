@@ -1,0 +1,283 @@
+@use "colors" as *;
+
+// ===========================================================================
+// Calendar & Events
+// ===========================================================================
+
+.calendar-main-box {
+  margin: 0 .8em;
+}
+
+.calendar {
+  spacing-rows: 0px;
+  spacing-columns: 0px;
+}
+
+.calendar-today-home-button,
+.calendar-today-home-button-enabled {
+  margin: 6px 0;
+  padding: 6px;
+}
+
+.calendar-today-day-label {
+  font-size: 1.75em;
+  color: $fg-secondary;
+  font-weight: bold;
+  text-align: center;
+  padding-bottom: .1em;
+}
+
+.calendar-today-date-label {
+  font-size: 1.1em;
+  color: $fg-disabled;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-month-label {
+  color: $fg;
+  font-weight: bold;
+  padding-bottom: 8px;
+  padding-top: 8px;
+}
+
+.calendar-change-month-back,
+.calendar-change-month-forward {
+  width: 2.4em;
+  height: 2.4em;
+  margin: 2px 0;
+  padding: 0;
+  border-radius: $border-radius-pill;
+}
+
+.calendar-change-month-back:focus, .calendar-change-month-back:hover,
+.calendar-change-month-forward:focus,
+.calendar-change-month-forward:hover {
+  background-color: $hover-subtle;
+}
+
+.calendar-change-month-back:active,
+.calendar-change-month-forward:active {
+  background-color: $active-bg;
+}
+
+.calendar-change-month-back {
+  background-image: url("assets/calendar-arrow-left.svg");
+}
+
+.calendar-change-month-back:rtl {
+  background-image: url("assets/calendar-arrow-right.svg");
+}
+
+.calendar-change-month-forward {
+  background-image: url("assets/calendar-arrow-right.svg");
+}
+
+.calendar-change-month-forward:rtl {
+  background-image: url("assets/calendar-arrow-left.svg");
+}
+
+.datemenu-date-label {
+  padding: .4em 1.75em;
+  font-weight: normal;
+  text-align: center;
+  font-size: 14px;
+  color: $fg;
+  border-radius: $border-radius;
+}
+
+.calendar-day-base {
+  text-align: center;
+  width: 2.4em;
+  height: 2.4em;
+  padding: 0;
+  margin: 2px;
+  border-radius: $border-radius-pill;
+}
+
+.calendar-day-base:hover {
+  background-color: $surface-fill;
+}
+
+.calendar-day-base:active {
+  background-color: $hover-bg;
+}
+
+.calendar-day-heading {
+  color: $fg-secondary;
+  margin-top: 1em;
+}
+
+.calendar-day {
+  border-width: 0;
+  color: $fg-secondary;
+}
+
+.calendar-day-top {
+  border-top-width: 0;
+}
+
+.calendar-day-left {
+  border-left-width: 0;
+}
+
+.calendar-nonwork-day {
+  color: $fg;
+  background-color: transparent;
+  font-weight: bold;
+}
+
+.calendar-today,
+.calendar-today:active,
+.calendar-today:focus,
+.calendar-today:hover {
+  font-weight: bold;
+  color: $on-accent;
+  background-color: $accent;
+  border-width: 0;
+}
+
+.calendar-other-month-day {
+  color: $fg-secondary;
+  opacity: 1;
+}
+
+.calendar-week-number {
+  width: 2.4em;
+  height: 2.4em;
+  margin: 0;
+  color: $fg-subtle;
+  font-weight: bold;
+  background-color: transparent;
+  border-radius: $border-radius-pill;
+}
+
+.calendar-week-number StLabel {
+  padding: 0;
+  margin-top: 3px;
+}
+
+.calendar-events-main-box {
+  height: 300px;
+  margin: 8px 0.8em 0 0;
+  padding: 8px;
+  min-width: 350px;
+  border: none;
+  border-radius: $border-radius;
+  background-gradient-direction: vertical;
+  background-gradient-start: $surface-fill;
+  background-gradient-end: $surface-fill;
+  color: $fg-secondary;
+}
+
+.calendar-events-no-events-button {
+  margin: 6px 0;
+  padding: 6px;
+  border-radius: $border-radius;
+}
+
+.calendar-events-no-events-button:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: $surface-fill;
+  background-gradient-end: $surface-fill;
+  box-shadow: none;
+}
+
+.calendar-events-no-events-icon {
+  color: $fg-disabled;
+}
+
+.calendar-events-no-events-label {
+  font-size: 1.1em;
+  color: $fg-disabled;
+  font-weight: bold;
+  text-align: center;
+  margin-top: 9px;
+}
+
+.calendar-events-date-label {
+  padding: 3px 0 12px 3px;
+  font-size: 1.1em;
+  color: $fg-secondary;
+  font-weight: bold;
+  text-align: center;
+}
+
+.calendar-events-event-container {
+  padding: 2px;
+}
+
+.calendar-events-main-box .separator {
+  -margin-horizontal: 1em;
+  -gradient-height: 1px;
+  -gradient-start: $border-color;
+  -gradient-end: $border-color;
+}
+
+.calendar-event-button {
+  margin: 6px 0 6px 0;
+  border-radius: $border-radius;
+}
+
+.calendar-event-button:hover {
+  background-gradient-direction: vertical;
+  background-gradient-start: $surface-fill;
+  background-gradient-end: $surface-fill;
+  box-shadow: none;
+}
+
+.calendar-event-color-strip {
+  width: 4px;
+  border-radius: 4px 0 0 4px;
+}
+
+.calendar-event-row-content {
+  margin: 6px;
+}
+
+.calendar-event-time-past {
+  color: $active-strong;
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: .6em;
+}
+
+.calendar-event-time-present {
+  font-weight: bold;
+  text-align: left;
+  margin-bottom: .6em;
+}
+
+.calendar-event-time-present:all-day {
+  color: $success-muted;
+}
+
+.calendar-event-time-future {
+  text-align: left;
+  margin-bottom: .6em;
+}
+
+.calendar-event-countdown {
+  color: $fg-disabled;
+  font-weight: bold;
+  text-align: right;
+  margin-bottom: .6em;
+}
+
+.calendar-event-countdown:soon {
+  color: $fg;
+}
+
+.calendar-event-countdown:imminent {
+  color: $warning-muted;
+}
+
+.calendar-event-countdown:current {
+  color: $success-muted;
+}
+
+.calendar-event-summary {
+  color: $fg-disabled;
+  text-align: left;
+  width: 200px;
+}

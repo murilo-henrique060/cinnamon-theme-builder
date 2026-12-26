@@ -1,0 +1,172 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// Sound Applet & Media Player
+// ===========================================================================
+
+.sound-button {
+  width: 22px;
+  height: 13px;
+  padding: 8px;
+}
+
+.sound-button-container {
+  padding-right: 3px;
+  padding-left: 3px;
+}
+
+.sound-button StIcon {
+  icon-size: 1.4em;
+}
+
+.sound-track-infos {
+  padding: 5px;
+}
+
+.sound-track-info {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+.sound-track-info StIcon {
+  icon-size: 16px;
+}
+
+.sound-track-info StLabel {
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+.sound-track-box {
+  padding-left: 15px;
+  padding-right: 15px;
+  max-width: 220px;
+}
+
+.sound-seek-box {
+  padding-left: 15px;
+}
+
+.sound-seek-box StLabel {
+  padding-top: 2px;
+}
+
+.sound-seek-box StIcon {
+  icon-size: 16px;
+}
+
+.sound-seek-slider {
+  width: 140px;
+}
+
+.sound-volume-menu-item {
+  padding: .4em 1.75em;
+}
+
+.sound-volume-menu-item StIcon {
+  icon-size: 1.14em;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.sound-playback-control {
+  padding: 5px 10px 10px 10px;
+}
+
+.sound-player {
+  padding: 0 0;
+  margin-top: 6px;
+  border-radius: $border-radius;
+  background-color: $submenu-bg;
+  color: $fg;
+}
+
+.sound-player > StBoxLayout:first-child {
+  padding: 5px 10px 10px 10px;
+  spacing: 0.5em;
+}
+
+.sound-player > StBoxLayout:first-child StButton:small {
+  width: 24px;
+  height: 24px;
+  border-radius: $border-radius-pill;
+}
+
+.sound-player > StBoxLayout:first-child StButton:small:hover {
+  background-color: $hover-bg;
+}
+
+.sound-player > StBoxLayout:first-child StButton:small:active {
+  background-color: $active-strong;
+}
+
+.sound-player > StBoxLayout:first-child StButton:small StIcon {
+  icon-size: 16px;
+}
+
+.sound-player-generic-coverart {
+  background: color.change($shadow-color, $alpha: 0.2);
+}
+
+.sound-player-overlay {
+  width: 290px;
+  height: 80px;
+  padding: 12px 18px;
+  spacing: 6px;
+  background-color: $overlay-dark;
+  border: none;
+  border-radius: 0 0 $border-radius $border-radius;
+  color: $fg;
+  text-shadow: none;
+}
+
+.sound-player-overlay StButton {
+  width: 16px;
+  height: 16px;
+  padding: 8px;
+  margin: 0 6px 6px;
+  color: $fg;
+  border-radius: $border-radius-pill;
+  border: none;
+  text-shadow: none;
+}
+
+.sound-player-overlay StButton StIcon {
+  icon-size: 16px;
+}
+
+.sound-player-overlay StButton:hover {
+  background-color: $hover-bg;
+}
+
+.sound-player-overlay StButton:active {
+  background-color: $active-strong;
+}
+
+.sound-player-overlay StButton:insensitive {
+  opacty: 0.35;
+  color: $fg-disabled;
+}
+
+.sound-player-overlay StLabel {
+  padding: 0 6px;
+}
+
+.sound-player-overlay StBoxLayout {
+  padding-top: 2px;
+}
+
+.sound-player .slider {
+  height: 0.5em;
+  padding: 0;
+  border: 0px solid color.change($shadow-color, $alpha: 0.9);
+  border-bottom: 1px;
+  -slider-height: 0.5em;
+  -slider-background-color: $slider-track-dark;
+  -slider-border-color: rgba(0, 0, 0, 0);
+  -slider-active-background-color: $slider-active;
+  -slider-active-border-color: rgba(0, 0, 0, 0);
+  -slider-border-width: 0px;
+  -slider-handle-radius: 0px;
+}

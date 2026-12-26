@@ -1,0 +1,352 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// Stage, Buttons, Entries, Scrollbars, Controls & Tooltip
+// ===========================================================================
+
+stage {
+  color: $fg;
+}
+
+.label-shadow {
+  color: rgba(0, 0, 0, 0);
+}
+
+.sound-button {
+  min-height: 24px;
+  padding: 5px 32px;
+  transition-duration: 100ms;
+  border-radius: $border-radius;
+  color: $fg-secondary;
+  background-color: $surface-fill;
+}
+
+.sound-button:focus {
+  color: $fg;
+  background-color: $hover-bg;
+  border-radius: $border-radius;
+}
+
+.sound-button:hover {
+  color: $fg;
+  background-color: $hover-bg;
+  border-radius: $border-radius;
+}
+
+.sound-button:hover:focus {
+  color: $fg;
+  background-color: $active-strong;
+  border-radius: $border-radius;
+}
+
+.sound-button:active {
+  color: $fg;
+  background-color: $active-strong;
+  border-radius: $border-radius;
+}
+
+.sound-button:insensitive {
+  color: $fg-disabled;
+  background-color: $surface-fill;
+  border-radius: $border-radius;
+}
+
+.notification-button, .notification-icon-button, .menu #notification .notification-button, .menu #notification .notification-icon-button, .popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button, #notification .notification-button, #notification .notification-icon-button, .calendar-today-home-button,
+.calendar-today-home-button-enabled {
+  border-radius: $border-radius;
+  color: $fg-secondary;
+  background-color: transparent;
+}
+
+.notification-button:hover, .notification-icon-button:hover, #notification .notification-button:hover, #notification .notification-icon-button:hover, .calendar-today-home-button:hover,
+.calendar-today-home-button-enabled:hover {
+  color: $fg;
+  background-color: $hover-bg;
+  border-radius: $border-radius;
+}
+
+.notification-button:active, .notification-icon-button:active, #notification .notification-button:active, #notification .notification-icon-button:active, .calendar-today-home-button:active,
+.calendar-today-home-button-enabled:active {
+  color: $fg;
+  background-color: $active-strong;
+  border-radius: $border-radius;
+}
+
+.notification-button:insensitive, .notification-icon-button:insensitive, #notification .notification-button:insensitive, #notification .notification-icon-button:insensitive, .calendar-today-home-button:insensitive,
+.calendar-today-home-button-enabled:insensitive {
+  color: $active-strong;
+  background-color: transparent;
+  border-radius: $border-radius;
+}
+
+.modal-dialog-button-box .modal-dialog-button {
+  min-height: 24px;
+  padding: 6px 30px;
+  transition-duration: 100ms;
+  border-radius: $border-radius;
+  color: $fg-secondary;
+  background-color: $surface-fill;
+}
+
+.modal-dialog-button-box .modal-dialog-button:hover {
+  color: $fg;
+  background-color: $hover-bg;
+}
+
+.modal-dialog-button-box .modal-dialog-button:focus {
+  color: $accent;
+}
+
+.modal-dialog-button-box .modal-dialog-button:active {
+  color: $fg;
+  background-color: $active-strong;
+}
+
+.modal-dialog-button-box .modal-dialog-button:insensitive {
+  color: $active-strong;
+  background-color: transparent;
+}
+
+#menu-search-entry, .notification StEntry, .menu #notification StEntry, .popup-menu #notification StEntry, #notification StEntry {
+  padding: 3px 12px;
+  min-height: 24px;
+  caret-size: 1px;
+  selection-background-color: $accent;
+  selected-color: $on-accent;
+  transition-duration: 300ms;
+  border-radius: $border-radius;
+  color: $fg;
+  border: 2px solid transparent;
+  background-color: $surface-fill;
+}
+
+#menu-search-entry:focus, .notification StEntry:focus, .menu #notification StEntry:focus, .popup-menu #notification StEntry:focus, #notification StEntry:focus, #menu-search-entry:hover, .notification StEntry:hover, .menu #notification StEntry:hover, .popup-menu #notification StEntry:hover, #notification StEntry:hover {
+  color: $fg;
+  background-color: $surface-fill;
+  border: 2px solid $accent;
+}
+
+#menu-search-entry:insensitive, .notification StEntry:insensitive, .menu #notification StEntry:insensitive, .popup-menu #notification StEntry:insensitive, #notification StEntry:insensitive {
+  border: 2px solid transparent;
+  background-color: $surface-fill;
+  color: $fg-disabled;
+}
+
+#menu-search-entry StIcon.capslock-warning, .notification StEntry StIcon.capslock-warning, .menu #notification StEntry StIcon.capslock-warning, .popup-menu #notification StEntry StIcon.capslock-warning, #notification StEntry StIcon.capslock-warning {
+  icon-size: 16px;
+  warning-color: $warning;
+  padding: 0 6px;
+}
+
+StScrollView.vfade {
+  -st-vfade-offset: 0px;
+}
+
+StScrollView.hfade {
+  -st-hfade-offset: 0px;
+}
+
+StScrollBar {
+  padding: 8px;
+}
+
+StScrollView StScrollBar {
+  min-width: 5px;
+  min-height: 5px;
+}
+
+StScrollBar StBin#trough {
+  background-color: $scrollbar-trough;
+  border-radius: $border-radius-pill;
+}
+
+StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
+  border-radius: $border-radius-pill;
+  background-color: $scrollbar-handle;
+  border: 0px solid;
+  margin: 0px;
+}
+
+StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
+  background-color: $scrollbar-handle-hover;
+}
+
+StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
+  background-color: $accent;
+}
+
+.separator {
+  -gradient-height: 1px;
+  -gradient-start: rgba(0, 0, 0, 0);
+  -gradient-end: rgba(0, 0, 0, 0);
+  -margin-horizontal: 1.5em;
+  height: 1em;
+}
+
+.popup-slider-menu-item,
+.slider {
+  -slider-height: 4px;
+  -slider-background-color: $slider-track;
+  -slider-border-color: transparent;
+  -slider-active-background-color: $slider-active;
+  -slider-active-border-color: transparent;
+  -slider-border-width: 0;
+  -slider-handle-radius: 4px;
+  height: 18px;
+  min-width: 15em;
+  border: 0 solid transparent;
+  border-right-width: 1px;
+  border-left-width: 5px;
+  color: transparent;
+}
+
+.check-box CinnamonGenericContainer {
+  spacing: .2em;
+  min-height: 30px;
+  padding-top: 2px;
+}
+
+.check-box StLabel {
+  font-weight: normal;
+}
+
+.check-box StBin {
+  width: 24px;
+  height: 24px;
+}
+
+.check-box StBin, .check-box:focus StBin {
+  background-image: url("assets/checkbox-off.svg");
+}
+
+.check-box:checked StBin, .check-box:focus:checked StBin {
+  background-image: url("assets/checkbox-dark.svg");
+}
+
+.radiobutton CinnamonGenericContainer {
+  spacing: .2em;
+  min-height: 30px;
+  padding-top: 2px;
+}
+
+.radiobutton StLabel {
+  padding-top: 4px;
+  font-size: 0.9em;
+  box-shadow: none;
+}
+
+.radiobutton StBin {
+  width: 24px;
+  height: 24px;
+}
+
+.radiobutton StBin, .radiobutton:focus StBin {
+  background-image: url("assets/radiobutton-off.svg");
+}
+
+.radiobutton:checked StBin, .radiobutton:focus:checked StBin {
+  background-image: url("assets/radiobutton-dark.svg");
+}
+
+.toggle-switch {
+  width: 46px;
+  height: 24px;
+  background-size: contain;
+}
+
+.toggle-switch, .popup-menu-item:active .toggle-switch {
+  background-image: url("assets/toggle-off.svg");
+}
+
+.toggle-switch:checked, .popup-menu-item:active .toggle-switch:checked {
+  background-image: url("assets/toggle-on-dark.svg");
+}
+
+.cinnamon-link {
+  color: $link;
+  text-decoration: underline;
+}
+
+.cinnamon-link:hover {
+  color: $link-hover;
+}
+
+#Tooltip {
+  border-radius: $border-radius-pill;
+  padding: 6px 12px;
+  background-color: $tooltip-bg;
+  color: $fg;
+  margin: 6px;
+  box-shadow: 0 2px 3px -1px $shadow-sm, 0 4px 3px 0 color.change($shadow-color, $alpha: 0.18), 0 1px 6px 0 color.change($shadow-color, $alpha: 0.12);
+  font-size: 1em;
+  font-weight: normal;
+  text-align: center;
+}
+
+// ===========================================================================
+// Ripple, Lightbox & Flashspot
+// ===========================================================================
+
+.ripple-box {
+  width: 104px;
+  height: 104px;
+  background-image: url("assets/corner-ripple.svg");
+  background-size: contain;
+}
+
+.lightbox {
+  background-color: color.change($shadow-color, $alpha: 0.4);
+}
+
+.flashspot {
+  background-color: $fg;
+}
+
+// ===========================================================================
+// Magnifier Zoom Region
+// ===========================================================================
+
+.magnifier-zoom-region {
+  border: 2px solid $error;
+}
+
+.magnifier-zoom-region .full-screen {
+  border-width: 0px;
+}
+
+// ===========================================================================
+// User Icon & Label
+// ===========================================================================
+
+.user-icon {
+  width: 32px;
+  height: 32px;
+  background-color: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.user-label {
+  color: $fg;
+  font-size: 1em;
+  font-weight: bold;
+  margin: 0px;
+}
+
+// ===========================================================================
+// Window Tiling Preview & Misc
+// ===========================================================================
+
+.tile-preview, .tile-preview.snap,
+.tile-hud, .tile-hud.snap {
+  background-color: $accent-tint;
+  border: 1px solid $accent;
+}
+
+.xkcd-box {
+  padding: 6px;
+  border: 0px;
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 0px;
+}

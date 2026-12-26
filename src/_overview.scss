@@ -1,0 +1,277 @@
+@use "sass:color";
+@use "colors" as *;
+
+// ===========================================================================
+// Expo & Workspace Overview
+// ===========================================================================
+
+#overview {
+  spacing: 12px;
+}
+
+.window-caption {
+  background-color: $tooltip-bg;
+  border: 1px solid $tooltip-bg;
+  color: $fg;
+  spacing: 25px;
+  border-radius: $border-radius;
+  font-size: 9pt;
+  padding: 5px 8px;
+  -cinnamon-caption-spacing: 4px;
+}
+
+.window-caption#selected {
+  background-color: $accent;
+  color: $on-accent;
+  border: 1px solid $accent;
+  spacing: 25px;
+}
+
+.expo-workspaces-name-entry,
+.expo-workspaces-name-entry#selected {
+  height: 15px;
+  border-radius: $border-radius;
+  font-size: 9pt;
+  padding: 5px 8px;
+  -cinnamon-caption-spacing: 4px;
+  color: $fg;
+  background-color: $surface-fill;
+  border: 2px solid transparent;
+}
+
+.expo-workspaces-name-entry:focus,
+.expo-workspaces-name-entry#selected:focus {
+  border: 1px solid $accent;
+  background-color: $accent;
+  color: $on-accent;
+  font-style: italic;
+  transition-duration: 300;
+  selection-background-color: $on-accent;
+  selected-color: $accent;
+}
+
+.expo-workspace-thumbnail-frame {
+  border: 4px solid transparent;
+  background-color: transparent;
+  border-radius: $border-radius;
+}
+
+.expo-workspace-thumbnail-frame#active {
+  border: 4px solid $accent;
+  background-color: $shadow-color;
+  border-radius: $border-radius;
+}
+
+.expo-background {
+  background-color: $expo-bg;
+}
+
+.workspace-thumbnails {
+  spacing: 26px;
+}
+
+.workspace-thumbnails-background, .workspace-thumbnails-background:rtl {
+  padding: 8px;
+}
+
+.workspace-add-button {
+  background-image: url("assets/add-workspace.svg");
+  height: 200px;
+  width: 35px;
+  transition-duration: 100;
+}
+
+.workspace-add-button:hover {
+  background-image: url("assets/add-workspace-hover.svg");
+  transition-duration: 100;
+}
+
+.workspace-add-button:active {
+  background-image: url("assets/add-workspace-active.svg");
+  transition-duration: 100;
+}
+
+.workspace-overview-background-shade {
+  background-color: $scrim-bg;
+}
+
+.workspace-close-button,
+.window-close {
+  background-image: url("assets/close.svg");
+  background-size: 26px;
+  height: 26px;
+  width: 26px;
+  -cinnamon-close-overlap: 13px;
+}
+
+.workspace-close-button:hover,
+.window-close:hover {
+  background-image: url("assets/close-hover.svg");
+  background-size: 26px;
+  height: 26px;
+  width: 26px;
+}
+
+.workspace-close-button:active,
+.window-close:active {
+  background-image: url("assets/close-active.svg");
+  background-size: 26px;
+  height: 26px;
+  width: 26px;
+}
+
+.workspace-thumbnail-indicator {
+  outline: 2px solid $error;
+  border: 1px solid $success;
+}
+
+.window-close:rtl {
+  -st-background-image-shadow: 2px 2px 6px color.change($shadow-color, $alpha: 0.5);
+}
+
+.window-close-area {
+  background-image: url("assets/trash-icon.svg");
+  height: 120px;
+  width: 400px;
+}
+
+// ===========================================================================
+// Alt-Tab Switcher
+// ===========================================================================
+
+#altTabPopup {
+  padding: 8px;
+  spacing: 16px;
+}
+
+.switcher-list {
+  color: $fg;
+  background-color: $bg;
+  border: none;
+  border-radius: $border-radius;
+  padding: 20px;
+}
+
+.switcher-list > StBoxLayout {
+  padding: 4px;
+}
+
+.switcher-list-item-container {
+  spacing: 8px;
+}
+
+.switcher-list .item-box {
+  padding: 8px;
+  border-radius: $border-radius;
+}
+
+.switcher-list .item-box:outlined {
+  padding: 8px;
+  border: 1px solid $accent;
+}
+
+.switcher-list .item-box:selected {
+  color: $on-accent;
+  background-color: $accent;
+  border: 0px solid $accent;
+}
+
+.switcher-list .thumbnail {
+  width: 256px;
+}
+
+.switcher-list .thumbnail-box {
+  padding: 2px;
+  spacing: 4px;
+}
+
+.switcher-list .separator {
+  width: 1px;
+  background: color.change($fg, $alpha: 0.20);
+}
+
+.switcher-arrow {
+  border-color: rgba(0, 0, 0, 0);
+  color: $fg;
+}
+
+.switcher-arrow:highlighted {
+  border-color: rgba(0, 0, 0, 0);
+  color: $fg-secondary;
+}
+
+.thumbnail-scroll-gradient-left {
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 24px;
+  border-radius-topright: 0px;
+  border-radius-bottomright: 0px;
+  width: 60px;
+}
+
+.thumbnail-scroll-gradient-right {
+  background-color: rgba(0, 0, 0, 0);
+  border-radius: 24px;
+  border-radius-topleft: 0px;
+  border-radius-bottomleft: 0px;
+  width: 60px;
+}
+
+// ===========================================================================
+// Desklets & Photoframe
+// ===========================================================================
+
+.desklet {
+  color: $fg;
+}
+
+.desklet:highlight {
+  background-color: $error-highlight;
+}
+
+.desklet-with-borders {
+  color: $fg;
+  background-color: $tooltip-bg;
+  padding: 12px;
+  padding-bottom: 16px;
+}
+
+.desklet-with-borders:highlight {
+  background-color: $error-highlight;
+}
+
+.desklet-with-borders-and-header {
+  color: $fg;
+  background-color: $tooltip-bg;
+  border-radius: $border-radius;
+  border-radius-topleft: 0;
+  border-radius-topright: 0;
+  padding: 12px;
+  padding-bottom: 17px;
+}
+
+.desklet-with-borders-and-header:highlight {
+  background-color: $error-highlight;
+}
+
+.desklet-header {
+  color: $fg;
+  background-color: $tooltip-bg;
+  border-radius: 0;
+  border-radius-topleft: 6px;
+  border-radius-topright: 6px;
+  font-size: 1em;
+  padding: 12px;
+  padding-bottom: 6px;
+}
+
+.desklet-drag-placeholder {
+  border: 2px solid $accent;
+  background-color: $accent-tint;
+}
+
+.photoframe-box {
+  color: $fg;
+  background-color: $tooltip-bg;
+  padding: 12px;
+  padding-bottom: 16px;
+}
