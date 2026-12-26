@@ -1,0 +1,25 @@
+// Plain neutral dark theme — clean starting point for custom dark variants
+
+@use "../colors" with (
+  $bg-elevated: #2a2a2e,
+  $bg: #1c1c1f,
+  $bg-dark: #141416,
+  $bg-crust: #0d0d0f,
+  $fg: #f2f2f5,
+  $on-accent: #ffffff,
+  $accent: #3b82f6,
+  $accent-strong: #2563eb,
+  $error: #ef4444,
+  $warning: #f59e0b,
+  $success: #22c55e,
+  $link: #60a5fa,
+  $wm-close: #ef4444,
+  $wm-close-active: #dc2626,
+  $wm-maximize: #22c55e,
+  $wm-maximize-active: #16a34a,
+  $wm-minimize: #f59e0b,
+  $wm-minimize-active: #d97706,
+  $panel-bg: rgba(20, 20, 22, 0.90),
+  $border-radius: 6px,
+);
+@use "../cinnamon";
