@@ -440,17 +440,38 @@
   width: 20px;
   height: 10px;
   color: $fg-secondary;
+  background-color: $hover-bg;
+  border: 1px solid color.change($fg, $alpha: 0.22);
   padding: 3px;
   padding-top: 4px;
   transition-duration: 300;
 }
 
-.workspace-button:outlined, .workspace-button:outlined:hover {
-  color: $accent;
+.workspace-button.vertical {
+  height: 2em;
+}
+
+.workspace-button:outlined {
+  background-color: $accent;
+  border-color: $accent;
+  color: $on-accent;
+}
+
+.workspace-button:outlined:hover {
+  background-color: mix-int($fg, $accent, 15%);
+  border-color: mix-int($fg, $accent, 15%);
+  color: $on-accent;
 }
 
 .workspace-button:hover {
-  color: $accent-hover;
+  background-color: $hover-strong;
+  color: $fg;
+}
+
+.workspace-button:shaded {
+  background-color: $surface-fill;
+  border-color: $border-color;
+  color: $fg-disabled;
 }
 
 /* Controls the style when using the "Visual representation" option */
@@ -460,14 +481,15 @@
 }
 
 .workspace-graph .workspace {
-  border: 1px solid color.change($shadow-color, $alpha: 0.4);
+  border: 1px solid color.change($fg, $alpha: 0.20);
   background-gradient-direction: none;
-  background-color: color.change($shadow-color, $alpha: 0.2);
+  background-color: $surface-fill;
 }
 
 .workspace-graph .workspace:active {
   border: 1px solid $accent;
   background-gradient-direction: none;
+  background-color: $accent-tint;
 }
 
 .workspace-graph .workspace .windows {

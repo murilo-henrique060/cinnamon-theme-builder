@@ -1,4 +1,15 @@
 @use "sass:color";
+@use "sass:math";
+
+// Mistura duas cores arredondando canais RGB para inteiros (compatível com St/libcroco do Cinnamon)
+@function mix-int($c1, $c2, $weight: 50%) {
+  $mixed: color.mix($c1, $c2, $weight);
+  $r: math.round(color.channel($mixed, "red", $space: rgb));
+  $g: math.round(color.channel($mixed, "green", $space: rgb));
+  $b: math.round(color.channel($mixed, "blue", $space: rgb));
+  $a: color.channel($mixed, "alpha", $space: rgb);
+  @return rgba($r, $g, $b, $a);
+}
 
 // =============================================================================
 // 1. PALETA BASE (Core Tokens)
@@ -73,10 +84,10 @@ $border-strong: color.change($fg, $alpha: 0.30) !default;           // Indicador
 $border-outer:  color.change($shadow-color, $alpha: 0.75) !default; // Contorno externo de popups/menus
 
 // --- Variações de Accent e Links ---
-$accent-hover: color.mix($fg, $accent, 65%) !default;     // .workspace-button:hover
+$accent-hover: mix-int($fg, $accent, 65%) !default;     // .workspace-button:hover
 $accent-tint:  color.change($accent, $alpha: 0.30) !default; // .tile-preview, .tile-hud, drag placeholder
 $accent-dnd:   color.change($accent, $alpha: 0.35) !default; // #panelRight:dnd
-$link-hover:   color.mix($fg, $link, 25%) !default;       // .cinnamon-link:hover
+$link-hover:   mix-int($fg, $link, 25%) !default;       // .cinnamon-link:hover
 
 // --- Variações semânticas (DnD, calendário, highlights) ---
 $error-tint:             color.change($error, $alpha: 0.35) !default;   // #panelLeft:dnd
@@ -93,23 +104,23 @@ $menu-bg:         $bg !default;                                    // .menu, .po
 $submenu-bg:      $bg-elevated !default;                           // .popup-sub-menu, .sound-player
 $notification-bg: color.change($bg, $alpha: 0.80) !default;        // #notification
 $tooltip-bg:      color.change($bg-crust, $alpha: 0.90) !default;  // #Tooltip, .window-caption, .run-dialog
-$modal-bg:        color.change(color.mix($shadow-color, $bg-crust, 55%), $alpha: 0.95) !default; // .modal-dialog
+$modal-bg:        color.change(mix-int($shadow-color, $bg-crust, 55%), $alpha: 0.95) !default; // .modal-dialog
 $expo-bg:         $bg-crust !default;                              // .expo-background
 $scrim-bg:        color.change($shadow-color, $alpha: 0.50) !default; // .workspace-overview-background-shade
 $overlay-dark:    color.change($shadow-color, $alpha: 0.45) !default; // .sound-player-overlay
 
 // --- Controles específicos (Scrollbars, Sliders, Workspace Graph) ---
 $scrollbar-trough:          color.change($bg, $alpha: 0.10) !default;
-$scrollbar-handle:          color.mix($fg, $bg, 38%) !default;
-$scrollbar-handle-hover:    color.mix($fg, $bg, 28%) !default;
+$scrollbar-handle:          mix-int($fg, $bg, 38%) !default;
+$scrollbar-handle-hover:    mix-int($fg, $bg, 28%) !default;
 
 $slider-track:              $border-color !default;
-$slider-track-dark:         color.mix($bg, $bg-crust, 50%) !default; // .sound-player .slider
+$slider-track-dark:         mix-int($bg, $bg-crust, 50%) !default; // .sound-player .slider
 $slider-active:             $accent !default;
 
-$workspace-win-bg:          color.change(color.mix($fg, $bg, 12%), $alpha: 0.75) !default;
-$workspace-win-active-bg:   color.change(color.mix($fg, $bg, 18%), $alpha: 0.75) !default;
-$workspace-win-inactive-bg: color.change(color.mix($fg, $bg, 5%), $alpha: 0.75) !default;
+$workspace-win-bg:          color.change(mix-int($fg, $bg, 12%), $alpha: 0.75) !default;
+$workspace-win-active-bg:   color.change(mix-int($fg, $bg, 18%), $alpha: 0.75) !default;
+$workspace-win-inactive-bg: color.change(mix-int($fg, $bg, 5%), $alpha: 0.75) !default;
 $workspace-win-border:      color.change($shadow-color, $alpha: 0.80) !default;
 
 // --- Sombras ---
